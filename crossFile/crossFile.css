@@ -1,0 +1,219 @@
+/* Global Styles */
+:root {
+    --primary-purple: #9D4EDD;
+    --secondary-purple: #7B2CBF;
+    --dark-bg: #1a1a1a;
+    --text-light: #E2E2E2;
+    --accent-glow: #C77DFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* Navbar Specific Styles */
+.navbar-wizard-container {
+    background: linear-gradient(180deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.98) 100%);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary-purple);
+    box-shadow: 0 2px 20px rgba(157, 78, 221, 0.15);
+}
+
+.navbar-wizard-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.navbar-wizard-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.navbar-wizard-logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-purple);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-wizard-logo-icon::before {
+    content: '∑';
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-light);
+    animation: mathSymbols 8s infinite;
+}
+
+.navbar-wizard-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-wizard-logo-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+}
+
+.navbar-wizard-logo-subtitle {
+    font-size: 0.8rem;
+    color: var(--accent-glow);
+    max-width: 200px;
+    line-height: 1.2;
+}
+
+.navbar-wizard-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    align-items: center;
+}
+
+.navbar-wizard-item {
+    position: relative;
+    cursor: pointer;
+}
+
+.navbar-wizard-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-wizard-link:hover {
+    color: var(--accent-glow);
+    background: rgba(157, 78, 221, 0.1);
+}
+
+.navbar-wizard-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-purple);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-wizard-link:hover::after {
+    width: 80%;
+}
+
+.navbar-wizard-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--dark-bg);
+    border: 1px solid var(--primary-purple);
+    border-radius: 12px;
+    padding: 1rem;
+    min-width: 250px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(157, 78, 221, 0.2);
+}
+
+.navbar-wizard-item:hover .navbar-wizard-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.navbar-wizard-dropdown-item {
+    padding: 0.75rem 1rem;
+    color: var(--text-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.navbar-wizard-dropdown-item:hover {
+    background: rgba(157, 78, 221, 0.1);
+    color: var(--accent-glow);
+}
+
+.navbar-wizard-dropdown-item i {
+    font-size: 1.2rem;
+    color: var(--primary-purple);
+}
+
+/* Mathematical Decorations */
+.math-decorator {
+    position: absolute;
+    font-size: 0.8rem;
+    color: var(--primary-purple);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.math-decorator-1 { top: 10px; left: 5px; }
+.math-decorator-2 { bottom: 10px; right: 5px; }
+
+@keyframes mathSymbols {
+    0%, 20% { content: '∑'; }
+    25%, 45% { content: '∫'; }
+    50%, 70% { content: 'π'; }
+    75%, 95% { content: '∞'; }
+    100% { content: '∑'; }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .navbar-wizard-menu {
+        display: none;
+    }
+
+    .navbar-wizard-logo-subtitle {
+        display: none;
+    }
+    .navbar-wizard-container {
+        padding: 0.75rem 1rem;
+    }
+
+    .navbar-wizard-logo-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .navbar-wizard-logo-title {
+        font-size: 1.2rem;
+    }
+}

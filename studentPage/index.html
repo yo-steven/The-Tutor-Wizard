@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Student Questions - TutorWizard</title>
+        <meta
+            name="description"
+            content="View approved questions from students for The Tutor Wizard."
+        />
+
+        <!-- Font Awesome Latest Version -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+            defer
+        />
+
+        <link rel="stylesheet" href="/crossFile.css" />
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Socket.io client - with fallback -->
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+            // Check if Socket.io loaded properly
+            if (typeof io === 'undefined') {
+                console.error('Socket.io failed to load. Trying CDN fallback...');
+                const socketScript = document.createElement('script');
+                socketScript.src = "https://cdn.socket.io/4.7.2/socket.io.min.js";
+                socketScript.integrity = "sha384-mZLF4UVrpi/QTWPA7BjNPEnkIfRFn4ZEO3Qt/HFklTJBj/gBOV8G3HcKn4NfQblz";
+                socketScript.crossOrigin = "anonymous";
+                document.head.appendChild(socketScript);
+            }
+        </script>
+
+        <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            processEnvironments: true
+          },
+          options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+          }
+        };
+        </script>
+        <!-- MathJax Library -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
+    </head>
+    <body>
+        <nav class="navbar-wizard-container">
+            <div class="navbar-wizard-main">
+                <div class="navbar-wizard-logo">
+                    <div class="navbar-wizard-logo-icon"></div>
+                    <div class="navbar-wizard-logo-text">
+                        <span class="navbar-wizard-logo-title">The Tutor Wizard</span>
+                        <span class="navbar-wizard-logo-subtitle">Student Questions</span>
+                    </div>
+                </div>
+
+                <div class="navbar-wizard-menu">
+                    <div class="navbar-wizard-item">
+                        <a href="/" class="navbar-wizard-link">
+                            <i class="fas fa-home"></i>
+                            Back to Main Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Decorators -->
+            <span class="math-decorator math-decorator-1">∫</span>
+            <span class="math-decorator math-decorator-2">∑</span>
+        </nav>
+
+        <section class="questions-section">
+            <!-- Mathematical Decorators -->
+            <span class="math-floating math-decorator-1">∫</span>
+            <span class="math-floating math-decorator-2">∑</span>
+            <span class="math-floating math-decorator-3">π</span>
+            <span class="math-floating math-decorator-4">∞</span>
+
+            <div class="questions-container">
+                <h1 class="questions-title">Student Questions</h1>
+
+                <div class="questions-status-banner" id="questionsStatusBanner">
+                    <i class="fas fa-check-circle"></i>
+                    <span>The professor is currently accepting new questions</span>
+                </div>
+
+                <!-- Question Submission Form -->
+                <div class="question-form-container" id="questionFormContainer">
+                    <h2 class="question-form-title">Submit a Question</h2>
+                    <form id="questionForm" class="question-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Question</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                            <div class="latex-instructions">
+                                <p>Type LaTeX equations directly. For example, type <code>E = mc^2</code> to see Einstein's equation.</p>
+                                <p>Your input will be automatically rendered as a mathematical formula in the preview below.</p>
+                            </div>
+                            <div class="question-preview">
+                                <h4>Preview:</h4>
+                                <div id="questionPreview" class="question-preview-content">
+                                    <span>Your formatted question will appear here as you type</span>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="contactType" name="contactType" value="questions">
+                        <div class="form-group">
+                            <button type="submit" class="question-submit-btn" id="submitButton">
+                                <i class="fas fa-paper-plane"></i> Submit Question
+                            </button>
+                        </div>
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+                </div>
+
+                <h1>All Questions Accepted and In Progress Are Below:</p>
+
+                <div class="questions-empty" id="questionsEmptyMessage">
+                    <i class="fas fa-inbox"></i>
+                    <p>No questions have been approved yet. Check back later!</p>
+                </div>
+
+                <div class="questions-list" id="questionsList">
+                    <!-- Approved questions will be added here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <script src="/helper.js"></script>
+        <script src="/crossFile.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

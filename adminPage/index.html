@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Admin Portal - TutorWizard</title>
+        <meta
+            name="description"
+            content="Admin portal for TutorWizard to manage student questions and responses."
+        />
+
+        <!-- Font Awesome Latest Version -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+            defer
+        />
+
+        <link rel="stylesheet" href="/crossFile.css" />
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Socket.io client - with fallback -->
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+            // Check if Socket.io loaded properly
+            if (typeof io === 'undefined') {
+                console.error('Socket.io failed to load. Trying CDN fallback...');
+                const socketScript = document.createElement('script');
+                socketScript.src = "https://cdn.socket.io/4.7.2/socket.io.min.js";
+                socketScript.integrity = "sha384-mZLF4UVrpi/QTWPA7BjNPEnkIfRFn4ZEO3Qt/HFklTJBj/gBOV8G3HcKn4NfQblz";
+                socketScript.crossOrigin = "anonymous";
+                document.head.appendChild(socketScript);
+            }
+        </script>
+        
+        <!-- MathJax Configuration -->
+        <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            processEnvironments: true
+          },
+          options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+          }
+        };
+        </script>
+        <!-- MathJax Library -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
+    </head>
+    <body>
+        <nav class="navbar-wizard-container">
+            <div class="navbar-wizard-main">
+                <div class="navbar-wizard-logo">
+                    <div class="navbar-wizard-logo-icon"></div>
+                    <div class="navbar-wizard-logo-text">
+                        <span class="navbar-wizard-logo-title">The Tutor Wizard</span>
+                        <span class="navbar-wizard-logo-subtitle">Admin Portal</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="admin-main-section">
+            <div class="admin-container">
+                <h1 class="admin-title">Question Management Portal</h1>
+
+                <div class="admin-controls">
+                    <div class="admin-toggle-container">
+                        <label class="admin-toggle-label">
+                            Accept New Questions:
+                            <div class="admin-toggle">
+                                <input type="checkbox" id="acceptQuestionsToggle" checked>
+                                <span class="admin-toggle-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="admin-stats">
+                        <div class="admin-stat-item">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Pending: <span id="pendingCount">0</span></span>
+                        </div>
+                        <div class="admin-stat-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Approved: <span id="approvedCount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-panels">
+                    <div class="admin-panel draft-panel">
+                        <h2 class="admin-panel-title">
+                            <i class="fas fa-inbox"></i> Pending Questions
+                        </h2>
+                        <div class="admin-panel-content" id="draftQuestions">
+                            <!-- Draft questions will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="admin-panel approved-panel">
+                        <h2 class="admin-panel-title">
+                            <i class="fas fa-check"></i> Approved Questions
+                        </h2>
+                        <div class="admin-panel-content" id="approvedQuestions">
+                            <!-- Approved questions will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal for confirmations -->
+        <div class="admin-modal" id="confirmModal">
+            <div class="admin-modal-content">
+                <h3 class="admin-modal-title">Confirm Action</h3>
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+                <div class="admin-modal-buttons">
+                    <button id="confirmCancel" class="admin-modal-button secondary">Cancel</button>
+                    <button id="confirmOk" class="admin-modal-button primary">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="/helper.js"></script>
+        <script src="/crossFile.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

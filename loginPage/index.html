@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Admin Login - TutorWizard</title>
+        <meta
+            name="description"
+            content="Admin login for TutorWizard portal."
+        />
+
+        <!-- Font Awesome Latest Version -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+            defer
+        />
+
+        <link rel="stylesheet" href="/crossFile.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <nav class="navbar-wizard-container">
+            <div class="navbar-wizard-main">
+                <div class="navbar-wizard-logo">
+                    <div class="navbar-wizard-logo-icon"></div>
+                    <div class="navbar-wizard-logo-text">
+                        <span class="navbar-wizard-logo-title">The Tutor Wizard</span>
+                        <span class="navbar-wizard-logo-subtitle">Admin Portal</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="admin-main-section">
+            <div class="admin-container">
+                <h1 class="admin-title">Admin Login</h1>
+
+                <div class="login-container">
+                    <form id="adminLoginForm" class="admin-login-form">
+                        <div class="login-form-group">
+                            <label for="password">Admin Password</label>
+                            <div class="password-input-container">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="login-form-input" 
+                                    placeholder="Enter your admin password"
+                                    required
+                                >
+                                <button type="button" id="togglePassword" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="loginError" class="login-error"></div>
+                        <button type="submit" class="login-form-btn">
+                            <i class="fas fa-lock-open"></i> Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <script src="/helper.js"></script>
+        <script src="/crossFile.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

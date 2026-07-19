@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>TutorWizard</title>
+        <meta
+            name="description"
+            content="Our culture hub is the downtown area of Edmonton's art districts is a place for entertainment and culture. See our individual businesses and our exciting plans for the future!"
+        />
+
+        <!-- Font Awesome Latest Version -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+            defer
+        />
+
+        <link rel="stylesheet" href="/crossFile.css" />
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Socket.io client -->
+        <script src="/socket.io/socket.io.js"></script>
+
+        <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            processEnvironments: true
+          },
+          options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+          }
+        };
+        </script>
+        <!-- MathJax Library -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
+
+    </head>
+    <body>
+        <nav class="navbar-wizard-container">
+            <div class="navbar-wizard-main">
+                <div class="navbar-wizard-logo">
+                    <div class="navbar-wizard-logo-icon"></div>
+                    <div class="navbar-wizard-logo-text">
+                        <span class="navbar-wizard-logo-title">The Tutor Wizard</span>
+                        <span class="navbar-wizard-logo-subtitle">Creating an interactive and exciting environment for learning mathematics and science!</span>
+                    </div>
+                </div>
+
+                <div class="navbar-wizard-menu">
+                    <!-- Single Variable Calculus - No dropdown -->
+                    <div class="navbar-wizard-item">
+                        <a href="#" class="navbar-wizard-link">
+                            <i class="fas fa-function"></i>
+                            Single Variable Calculus
+                        </a>
+                    </div>
+
+                    <!-- Multivariable Calculus -->
+                    <div class="navbar-wizard-item">
+                        <a href="#" class="navbar-wizard-link">
+                            <i class="fas fa-cube"></i>
+                            Multivariable Calculus
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="navbar-wizard-dropdown">
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-square-root-alt"></i>
+                                Differential Equations
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-superscript"></i>
+                                Functions Of Several Variables & Their Limits
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-project-diagram"></i>
+                                Partial Derivatives
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fa-solid fa-pause"></i>
+                                Double Integrals
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-draw-polygon"></i>
+                                Triple Integrals
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-vector-square"></i>
+                                Vector Calculus
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Linear Algebra -->
+                    <div class="navbar-wizard-item">
+                        <a href="#" class="navbar-wizard-link">
+                            <i class="fas fa-matrix"></i>
+                            Linear Algebra I
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="navbar-wizard-dropdown">
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-table"></i>
+                                Linear Systems Of Equations
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-redo"></i>
+                                RECAP: Linear Systems Of Equations
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-th"></i>
+                                Matrices
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-arrows-alt"></i>
+                                Geometric Vectors
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                Vector Spaces & Linear Transformations
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mathematical Modelling -->
+                    <div class="navbar-wizard-item">
+                        <a href="#" class="navbar-wizard-link">
+                            <i class="fas fa-chart-line"></i>
+                            Mathematical Modelling
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="navbar-wizard-dropdown">
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-clock"></i>
+                                Discrete Time Models
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-balance-scale"></i>
+                                Equilibrium & Stability
+                            </a>
+                            <a href="#" class="navbar-wizard-dropdown-item">
+                                <i class="fas fa-virus"></i>
+                                CORONAVIRUS Models
+                            </a>
+                        </div>
+                    </div>
+
+                    <img src="logo.png" alt="Logo">
+
+                </div>
+            </div>
+
+            <!-- Mathematical Decorators -->
+            <span class="math-decorator math-decorator-1">∫</span>
+            <span class="math-decorator math-decorator-2">∑</span>
+        </nav>
+
+
+        
+
+        <section class="about-wizard-section">
+            <!-- Mathematical Decorators -->
+            <span class="math-floating math-decorator-1">∫</span>
+            <span class="math-floating math-decorator-2">∑</span>
+            <span class="math-floating math-decorator-3">π</span>
+            <span class="math-floating math-decorator-4">∞</span>
+
+            <div class="about-wizard-container">
+                <h1 class="about-wizard-title">About The Tutor Wizard</h1>
+
+                <div class="about-wizard-grid">
+                    <div class="about-wizard-content">
+                        <p class="about-wizard-description">
+                            <span class="about-wizard-highlight">The Tutor Wizard Inc.</span> is dedicated to helping students improve their skill in logic and mathematics. In one-on-one sessions, the tutor wizard finds, addresses and engages each individual's problem areas.
+                        </p>
+                        <p class="about-wizard-description">
+                            Our main goal is not just to teach the subject at hand, but also to teach students how to learn on their own. This is key for succeeding in mathematics or any field of study.
+                        </p>
+                        <p class="about-wizard-description">
+                            We provide online tutorial videos for courses at the university level free of cost to anyone eager to learn! So please visit and subscribe to our YouTube channel: <span class="about-wizard-highlight" style="color: rgb(237, 102, 102); cursor: pointer;" onclick="window.open('https://www.youtube.com/@thetutorwizardinc.2741', '_blank')">The Tutor Wizard Inc.</span>
+                        </p>
+
+                        <div class="wizard-social-links">
+                            <a href="https://www.youtube.com/@thetutorwizardinc.2741" style="background: rgb(205, 32, 31);" class="wizard-social-button">
+                                <i class="fab fa-youtube"></i>
+                                Visit Our YouTube Channel
+                            </a>
+                            <a href="https://www.twitch.tv/thetutorwizard" class="wizard-social-button">
+                                <i class="fab fa-twitch"></i>
+                                Join Us On Twitch
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="about-wizard-profile">
+                        <div class="profile-wizard-card">
+                            <div class="profile-wizard-card-image-contents">
+                                <img src="adrian.jpeg" alt="Dr. Adrian Biglands" class="profile-wizard-image">
+                                <div>
+                                    <p class="profile-wizard-credentials">
+                                        With a masters degree in pure mathematics and a PhD in applied mathematics from the University of Alberta, Dr. Biglands brings over fifteen years of post-graduate teaching experience to The Tutor Wizard Inc. team.
+                                    </p>
+                                    <p class="profile-wizard-credentials">
+                                        Instructing at University of Alberta, University of Lethbridge (Edmonton), Concordia University, and MacEwan University Dr. Biglands brings his firm foundation in pure mathematics serving as founder and team leader specializing in calculus, Linear Algebra, engineering mathematics, coding theory and higher mathematical analysis.
+                                    </p>
+                                </div>
+                            </div>
+                            <h2 class="profile-wizard-name">Dr. Adrian Biglands</h2>
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="support-wizard-section">
+            <!-- Floating Formulas -->
+            <div class="floating-formula formula-1">∫(x²)dx</div>
+            <div class="floating-formula formula-2">∑(n=1)^∞</div>
+            <div class="floating-formula formula-3">∇×F</div>
+            <div class="floating-formula formula-4">lim(x→∞)</div>
+
+            <div class="support-wizard-container">
+
+                <div class="support-wizard-twitch">
+                    <iframe src="https://player.twitch.tv/?video=2389314655&parent=thetutorwizard.replit.app/" frameborder="0" allowfullscreen="true" scrolling="no" height="378" width="620"></iframe>
+
+
+                    <section class="math-editor-section">
+                        <div class="math-editor-container">
+                            <h2 class="math-editor-title">Math Equation Editor</h2>
+                            <p class="math-editor-description">
+                                Type LaTeX code below to create beautiful mathematical equations!
+                            </p>
+
+                            <div class="math-editor-layout">
+                                <div class="math-editor-input-area">
+                                    <textarea id="latex-input" class="math-editor-textarea" placeholder="Enter LaTeX equation here (e.g., \int_0^1 x^2 dx)"></textarea>
+                                    <div class="math-editor-buttons">
+                                        <button id="render-button" class="math-editor-button primary">
+                                            <i class="fas fa-magic"></i> Render Equation
+                                        </button>
+                                        <button id="clear-button" class="math-editor-button secondary">
+                                            <i class="fas fa-eraser"></i> Clear
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="math-editor-output-area">
+                                    <h3 class="math-editor-output-title">Rendered Equation</h3>
+                                    <div id="math-output" class="math-output-display">
+                                        <span>Your equation will appear here</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            
+
+                <h2 class="support-wizard-title">Ways to Support the Wizards</h2>
+
+                <div class="support-wizard-grid">
+                    <!-- Donate Card -->
+                    <div class="support-wizard-card">
+                        <div class="wizard-card-content">
+                            <div class="wizard-card-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 class="wizard-card-title">Support Our Magic</h3>
+                            <p class="wizard-card-description">
+                                Help us continue creating free educational content and spreading the joy of mathematics to students worldwide.
+                            </p>
+                            <button class="wizard-card-button">
+                                <i class="fas fa-gift"></i>
+                                Make a Donation
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Practice Sheets Card -->
+                    <div class="support-wizard-card">
+                        <div class="wizard-card-content">
+                            <div class="wizard-card-icon">
+                                <i class="fas fa-scroll"></i>
+                            </div>
+                            <h3 class="wizard-card-title">Practice Scrolls</h3>
+                            <p class="wizard-card-description">
+                                Premium practice sheets crafted by mathematical wizards to enhance your problem-solving abilities. (Coming Soon)
+                            </p>
+                            <button class="wizard-card-button">
+                                <i class="fas fa-sparkles"></i>
+                                Coming Soon
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tutoring Card -->
+                    <div class="support-wizard-card">
+                        <div class="wizard-card-content">
+                            <div class="wizard-card-icon">
+                                <i class="fas fa-hat-wizard"></i>
+                            </div>
+                            <h3 class="wizard-card-title">Private Tutoring</h3>
+                            <p class="wizard-card-description">
+                                One-on-one guidance sessions with Dr. Biglands to master the arcane arts of mathematics.
+                            </p>
+                            <button class="wizard-card-button">
+                                <i class="fas fa-wand-sparkles"></i>
+                                Book a Session
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Card -->
+                    <div class="support-wizard-card">
+                        <div class="wizard-card-content">
+                            <div class="wizard-card-icon">
+                                <i class="fa-solid fa-message"></i>
+                            </div>
+                            <h3 class="wizard-card-title">Share Your Story</h3>
+                            <p class="wizard-card-description">
+                                Leave a review about your learning experience with us and support the wizards!
+                            </p>
+                            <button onclick="window.open('https://www.ratemyprofessors.com/professor/1503613', '_blank')" class="wizard-card-button">
+                                <i class="fas fa-feather"></i>
+                                Write a Review
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <section class="contact-wizard-section">
+            <!-- Floating Calculus Elements -->
+            <div class="calculus-element calc-integral">∫x²dx</div>
+            <div class="calculus-element calc-derivative">d/dx(e^x)</div>
+            <div class="calculus-element calc-summation">∑(n=1)^∞</div>
+            <div class="calculus-element calc-limit">lim(x→∞)</div>
+
+            <div class="contact-wizard-container">
+                <h2 class="contact-wizard-title">Contact the Wizard</h2>
+
+                <div class="contact-form-container">
+                    <!-- Form Type Selection -->
+                    <div class="contact-type-selector">
+                        <div class="type-selector-card">
+                            <div class="type-selector-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3 class="type-selector-title">Ask Questions</h3>
+                            <p class="type-selector-description">
+                                Have a mathematical query? Ask away! Our wizard will guide you through the mystical realm of mathematics.
+                            </p>
+                        </div>
+
+                        <div class="type-selector-card">
+                            <div class="type-selector-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="type-selector-title">Get Tutoring</h3>
+                            <p class="type-selector-description">
+                                Ready to master the arcane arts of mathematics? Schedule a one-on-one session with our wizard.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Main Form -->
+                    <div class="contact-form-content">
+                        <div class="form-grid-background"></div>
+
+                        <form class="wizard-contact-form">
+                            <div class="wizard-form-group">
+                                <input type="text" class="wizard-form-input" id="name" placeholder=" ">
+                                <label class="wizard-floating-label">Your Name</label>
+                            </div>
+
+                            <div class="wizard-form-group">
+                                <input type="email" class="wizard-form-input" id="email" placeholder=" ">
+                                <label class="wizard-floating-label">Email Address</label>
+                            </div>
+
+                            <div class="wizard-form-group">
+                                <input type="text" class="wizard-form-input" id="subject" placeholder=" ">
+                                <label class="wizard-floating-label">Subject</label>
+                            </div>
+
+                            <div class="wizard-form-group">
+                                <textarea class="wizard-form-input" id="message" rows="5" placeholder=" "></textarea>
+                                <label class="wizard-floating-label">Your Message</label>
+                            </div>
+
+                            <div class="wizard-form-group">
+                                <select class="wizard-form-input" id="contactType">
+                                    <option value="">Select Contact Type</option>
+                                    <option value="questions">Ask Me Questions</option>
+                                    <option value="tutoring">Get Great Tutoring Today</option>
+                                </select>
+                                <label class="wizard-floating-label">Contact Type</label>
+                            </div>
+
+                            <button type="submit" class="wizard-form-submit">
+                                <i class="fas fa-wand-sparkles"></i>
+                                Cast Your Message
+                            </button>
+                        </form>
+
+                        <!-- Alternative Contact Methods -->
+                        <div class="wizard-alternative-contact">
+                            <h3 class="alternative-contact-title">Other Ways to Connect</h3>
+                            <div class="alternative-contact-grid">
+                                <a href="https://www.youtube.com/@thetutorwizardinc.2741" class="alternative-contact-link">
+                                    <i class="fab fa-youtube"></i>
+                                    YouTube Channel
+                                </a>
+                                <a href="https://www.twitch.tv/thetutorwizard" class="alternative-contact-link">
+                                    <i class="fab fa-twitch"></i>
+                                    Twitch Channel
+                                </a>
+                                <a href="https://www.ratemyprofessors.com/professor/1503613" class="alternative-contact-link">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Student Reviews
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </body>
+
+    <script src="/helper.js"></script>
+    <script src="/crossFile.js"></script>
+    <script src="script.js"></script>
+</html>

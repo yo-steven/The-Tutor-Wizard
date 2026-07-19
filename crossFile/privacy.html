@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ShareMeChat - Services Page</title>
+        <meta name="description" content="Stronger Engagement through Text  Marketing with Sharemechat.   Text messages are read right away, make it easier for your customer contact you and answer their questions immediately.  Easily Communicate  your marketing and special events with your customers.">
+
+         <script src="https://api.callwidget.co/embed?iID=eyJpdiI6InM1XC9pYkNoSDB6YnFJWnAzc0tFNmF3PT0iLCJ2YWx1ZSI6ImhxdUcxUEJHaHBrK2ozUmI0OHZrMFE9PSIsIm1hYyI6IjBlMmUyOWVlNzg5MzYyMzEzOWM2MDM5YzA1ODcxMTIzMjYwZDFhYmRjMGZmMTM3YjZmZDdlY2MwMTJkNGJmODQifQ=="></script>
+
+
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+            defer
+        />
+        <link rel="stylesheet" href="/crossFile.css" />
+
+        <style>
+            .legal-section {
+                padding: 100px 20px;
+                background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    Roboto, sans-serif;
+                position: relative;
+            }
+
+            .background-dots {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                background-image: radial-gradient(#4338ca 1px, transparent 1px);
+                background-size: 50px 50px;
+                opacity: 0.1;
+                pointer-events: none;
+            }
+
+            .legal-container {
+                max-width: 1000px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 1;
+            }
+
+            .legal-content {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                padding: 60px;
+                box-shadow: 0 20px 40px rgba(67, 56, 202, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .section-header {
+                text-align: center;
+                margin-bottom: 50px;
+            }
+
+            .section-header h1 {
+                font-size: 3rem;
+                background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 20px;
+            }
+
+            .legal-content h2 {
+                color: #4338ca;
+                font-size: 1.8rem;
+                margin: 40px 0 20px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid rgba(67, 56, 202, 0.1);
+            }
+
+            .legal-content h3 {
+                color: #1f2937;
+                font-size: 1.4rem;
+                margin: 30px 0 15px;
+            }
+
+            .legal-content p {
+                color: #4b5563;
+                line-height: 1.8;
+                margin-bottom: 20px;
+                font-size: 1.1rem;
+            }
+
+            .legal-content ul,
+            .legal-content ol {
+                color: #4b5563;
+                line-height: 1.8;
+                margin-bottom: 20px;
+                padding-left: 20px;
+            }
+
+            .legal-content li {
+                margin-bottom: 10px;
+            }
+
+            .legal-content a {
+                color: #4338ca;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .legal-content a:hover {
+                color: #6366f1;
+            }
+
+            .contact-info {
+                margin-top: 40px;
+                padding: 20px;
+                background: rgba(99, 102, 241, 0.1);
+                border-radius: 10px;
+                text-align: center;
+            }
+
+            .contact-info p {
+                margin: 0;
+            }
+
+            .contact-info a {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: #4338ca;
+                font-weight: 500;
+            }
+
+            .last-updated {
+                text-align: center;
+                color: #6b7280;
+                font-size: 0.9rem;
+                margin-top: 20px;
+            }
+
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .legal-content {
+                    padding: 30px;
+                }
+
+                .section-header h1 {
+                    font-size: 2.5rem;
+                }
+
+                .legal-content h2 {
+                    font-size: 1.6rem;
+                }
+
+                .legal-content h3 {
+                    font-size: 1.3rem;
+                }
+
+                .legal-content p,
+                .legal-content li {
+                    font-size: 1rem;
+                }
+            }
+
+            /* Print styles */
+            @media print {
+                .legal-section {
+                    background: white;
+                    padding: 20px;
+                }
+
+                .background-dots {
+                    display: none;
+                }
+
+                .legal-content {
+                    box-shadow: none;
+                    border: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="header__layout">
+                <a href="/" class="header__logo">
+                    <img src="/logo.webp" alt="Logo" class="header__logo-img" />
+                </a>
+
+                <button class="header__mobile-toggle" aria-label="Menu">
+                    <span class="header__mobile-bar"></span>
+                    <span class="header__mobile-bar"></span>
+                    <span class="header__mobile-bar"></span>
+                </button>
+
+                <!-- Wrap nav and actions in a container for mobile -->
+                <div class="header__mobile-container">
+                    <nav class="header__nav">
+                        <a href="/services" class="header__nav-link"
+                            >Our Plans</a
+                        >
+                        <a href="/contact" class="header__nav-link"
+                            >Contact Us</a
+                        >
+                    </nav>
+                    <div class="header__actions">
+                        <button
+                            onclick="window.open('https://chat.shareme.chat/login')"
+                            class="header__btn"
+                        >
+                            <span>Log In</span>
+                            <span class="header__arrow">→</span>
+                        </button>
+                        <button
+                            onclick="window.open('https://chat.shareme.chat/business/register?plan=plan_LugjZKJZaf71sp')"
+                            class="header__btn"
+                        >
+                            <span>Try It NOW</span>
+                            <span class="header__arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Privacy Policy Page -->
+        <section class="legal-section" id="privacy">
+            <div class="container">
+                <h1>Privacy Policy</h1>
+
+                <p>
+                    Thank you for visiting ShareME.chat website ("Site"). This
+                    Privacy Policy details certain policies implemented
+                    throughout the website governing [Customer Name]'s use of
+                    personally identifiable information about users of our Site
+                    and users of our services and/or software that is available
+                    for download on this Site. This policy is maintained by
+                    ShareME.chat, a company under the laws of the Province of
+                    Alberta. Canada. ShareME.chat is also referred to in this
+                    Policy as "we" and "us".
+                </p>
+
+                <h2>Privacy Policy Updates</h2>
+                <p>
+                    Due to the Internet's rapidly evolving nature, We may need
+                    to update this Privacy Policy from time to time. If so, We
+                    will post its updated Privacy Policy on ShareMe.chat. We so
+                    you are always aware of what personally identifiable
+                    information we may collect and how we may use this
+                    information. We encourage you to review this Privacy Policy
+                    regularly for any changes. Your continued use of this Site
+                    and/or continued provision of personally identifiable
+                    information to us will be subject to the terms of the
+                    then-current Privacy Policy.
+                </p>
+
+                <h2>Information Collection and Use</h2>
+                <p>
+                    You can generally visit our Site without revealing any
+                    personally identifiable information about yourself. However,
+                    in certain sections of this Site, we may invite you to
+                    contact us with questions or comments or request
+                    information, provide us with feedback, or complete a profile
+                    or registration form. Due to the nature of some of these
+                    activities, we may collect personally identifiable
+                    information such as your name, address, email address, phone
+                    number, password, credit card number, and other contact
+                    information that you voluntarily transmit with your
+                    communication to us. We also may collect information about
+                    you and your use of our Site, services and/or software
+                    through your use of our Site, services and/or software.
+                </p>
+
+                <p>
+                    The Site may track the total number of visitors to our Site,
+                    the number of visitors to each page of our Site, browser
+                    type, photo data, metadata, operational metadata, and other
+                    data related to the Site such as IP addresses, External Web
+                    Sites (defined below) linked to, and we may analyze this
+                    data for trends and statistics in the aggregate, but such
+                    information will be maintained, used and disclosed in
+                    aggregate form only and it will not contain personally
+                    identifiable information. We may use such aggregate
+                    information to analyze trends, administer the Site, track
+                    users' movement, and gather broad demographic information
+                    for aggregate use.
+                </p>
+
+                <h2>Disclosure</h2>
+                <p>
+                    We may provide your personally identifiable information and
+                    the data generated by cookies and the aggregate information
+                    to the vendors and service agencies that we may engage to
+                    assist us in providing our services to you. For example, we
+                    may provide your personally identifiable information to a
+                    credit card processing company to process your payment and
+                    our third-party licensors and hosting providers to provide
+                    this Site and services to you. We will disclose your
+                    personally identifiable information if we reasonably believe
+                    we are required to do so by law, regulation or other
+                    government authority. We will not sell your personally
+                    identifiable information to any company or organization
+                    except we may transfer your personally identifiable
+                    information to a successor entity upon a merger,
+                    consolidation or other corporate reorganization in which We
+                    participate or to a purchaser of all or substantially all of
+                    [Customer Name]'s assets to which this Site relates.
+                </p>
+
+                <h2>Links to Third Party Sites</h2>
+                <p>
+                    The Site may provide links to other Web sites or resources
+                    over which We do not have control ("External Websites").
+                    Such links do not constitute an endorsement by We of those
+                    External Websites. You acknowledge that We are providing
+                    these links to you only as a convenience, and further agree
+                    that We is not responsible for the content of such External
+                    Websites. Your use of External Websites is subject to the
+                    terms of use and privacy policies located on the linked to
+                    External Websites.
+                </p>
+
+                <h2>Security</h2>
+                <p>
+                    We may employ procedural and technological measures,
+                    consistent with industry practice. Such measures are
+                    reasonably designed to help protect your personally
+                    identifiable information from loss, unauthorized access,
+                    disclosure, alteration or destruction. We may use
+                    [firewalls, password protection, secure socket layer,] and
+                    other security measures to help prevent unauthorized access
+                    to your personally identifiable information.
+                </p>
+
+                <p>
+                    If you have any questions regarding this Privacy Policy,
+                    please contact us via email at <a href="mailto:info@shareme.chat">info@shareme.chat</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer Sections -->
+        <footer class="footer">
+            <div class="footer__top">
+                <div class="footer__layout">
+                    <div class="footer__grid">
+                        <div class="footer__brand">
+                            <img
+                                src="logo.webp"
+                                alt="Logo"
+                                class="footer__logo"
+                            />
+                            <p class="footer__tagline">
+                                Transforming customer engagement through
+                                intelligent conversations
+                            </p>
+                            <div class="footer__social">
+                                <a
+                                    href="https://www.facebook.com/search/top?q=shareme"
+                                    class="footer__social-link"
+                                    aria-label="Facebook"
+                                >
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a
+                                    href="https://www.instagram.com/shareme.chat/"
+                                    class="footer__social-link"
+                                    aria-label="Instagram"
+                                >
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/company/shareme-chat/"
+                                    class="footer__social-link"
+                                    aria-label="LinkedIn"
+                                >
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="footer__links">
+                            <div class="footer__column">
+                                <h4 class="footer__heading">Home</h4>
+                                <ul class="footer__list">
+                                    <li>
+                                        <a href="/services" class="footer__link"
+                                            >Our Plans</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="/contact" class="footer__link"
+                                            >Contact Us</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://chat.shareme.chat/login"
+                                            target="_blank"
+                                            class="footer__link"
+                                            >Login</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://chat.shareme.chat/business/register?plan=plan_LugjZKJZaf71sp"
+                                            target="_blank"
+                                            class="footer__link"
+                                            >Try It Now</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div
+                                class="footer__column footer__column--newsletter"
+                            >
+                                <h4 class="footer__heading">Stay Updated</h4>
+                                <form class="footer__form">
+                                    <div class="footer__input-group">
+                                        <i
+                                            class="footer__input-icon fas fa-envelope"
+                                        ></i>
+                                        <input
+                                            type="email"
+                                            class="footer__input"
+                                            placeholder="Enter your email"
+                                        />
+                                    </div>
+                                    <button
+                                        type="submit"
+                                        class="footer__submit"
+                                    >
+                                        <span>Subscribe</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <div class="footer__layout">
+                    <div class="footer__bottom-content">
+                        <div class="footer__copyright">
+                            <p>© 2024 ShareMe.Chat. All rights reserved.</p>
+                        </div>
+                        <div class="footer__legal">
+                            <a href="/privacy" class="footer__legal-link"
+                                >Privacy Policy</a
+                            >
+                            <span class="footer__legal-divider">·</span>
+                            <a href="/terms" class="footer__legal-link"
+                                >Terms of Service</a
+                            >
+                        </div>
+                        <div class="footer__certification">
+                            <i class="fas fa-shield-check"></i>
+                            <span>SOC2 Type II Certified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
